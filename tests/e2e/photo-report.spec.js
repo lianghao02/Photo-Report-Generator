@@ -3274,6 +3274,86 @@ async function runE2eTests() {
     }
     console.log('  ✅ Word 換行 <w:br/>、URL 防線、Excel 往返／復原、試算表篩選、清空預設與自動暫存中止防護全部通過');
 
+    // [12/5] 驗證縮圖指標拖曳排序（事件委派修正）、mergeProjectFiles 合併 caseSubject 與 clearAll() 清空未存狀態
+    console.log('[12/5] 驗證縮圖滑鼠拖曳排序、對象欄位合併與清空後未存狀態重置...');
+    await page.setInputFiles('#fileInput', [
+        path.join(fixturesDir, 'sample01.jpg'),
+        path.join(fixturesDir, 'sample02.jpg')
+    ]);
+    await page.waitForFunction(() => window.app.photos.length === 2);
+
+    const cardBoxes = await page.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll('.photo-thumb-card'));
+        return cards.map(c => {
+            const r = c.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2, rightX: r.left + r.width * 0.8 };
+        });
+    });
+    await page.mouse.move(cardBoxes[0].x, cardBoxes[0].y);
+    await page.mouse.down();
+    await page.mouse.move(cardBoxes[1].rightX, cardBoxes[1].y, { steps: 10 });
+    const midDragState = await page.evaluate(() => {
+        const grid = document.getElementById('thumbGrid');
+        const firstCard = document.querySelector('.photo-thumb-card[data-card-index="0"]');
+        return {
+            gridHasLeadClass: grid?.classList.contains('pointer-drag-lead') || false,
+            gridTransform: grid?.style.transform || '',
+            cardHasLeadClass: firstCard?.classList.contains('pointer-drag-lead') || false
+        };
+    });
+    await page.mouse.up();
+    const afterDragAndEdges = await page.evaluate(async () => {
+        const origAlert = window.alert;
+        const origConfirm = window.confirm;
+        const origSaveAs = window.saveAs;
+        window.alert = () => {};
+        window.confirm = () => true;
+        try {
+            const grid = document.getElementById('thumbGrid');
+            const namesAfterDrag = window.app.photos.map(p => p.name);
+            const gridCleanAfterDrag = !(grid?.classList.contains('pointer-drag-lead')) && !(grid?.style.transform);
+
+            // 驗證 mergeProjectFiles 確實合併 caseSubject
+            let capturedPrp = null;
+            window.saveAs = (b) => { capturedPrp = b; };
+            document.getElementById('caseSubject').value = '某B';
+            await window.app.saveProject();
+            window.app.clearAll();
+            const unsavedAfterClear = window.app.hasUnsavedProjectChanges();
+            document.getElementById('caseSubject').value = '';
+            const prpFile = new File([capturedPrp], 'merge_subject.prp', { type: 'application/zip' });
+            await window.app.mergeProjectFiles([prpFile]);
+            const mergedSubject = document.getElementById('caseSubject').value;
+
+            return {
+                namesAfterDrag,
+                gridCleanAfterDrag,
+                unsavedAfterClear,
+                mergedSubject
+            };
+        } finally {
+            window.saveAs = origSaveAs;
+            window.confirm = () => true;
+            window.app.clearAll();
+            document.getElementById('caseSubject').value = '';
+            window.confirm = origConfirm;
+            window.alert = origAlert;
+        }
+    });
+    if (
+        midDragState.gridHasLeadClass ||
+        midDragState.gridTransform !== '' ||
+        !midDragState.cardHasLeadClass ||
+        !afterDragAndEdges.gridCleanAfterDrag ||
+        afterDragAndEdges.namesAfterDrag[0] !== 'sample02.jpg' ||
+        afterDragAndEdges.namesAfterDrag[1] !== 'sample01.jpg' ||
+        afterDragAndEdges.unsavedAfterClear !== false ||
+        afterDragAndEdges.mergedSubject !== '某B'
+    ) {
+        throw new Error(`第 [12/5] 節拖曳與邊界驗證失敗: ${JSON.stringify({ midDragState, afterDragAndEdges })}`);
+    }
+    console.log('  ✅ 縮圖滑鼠拖曳排序（單卡位移、容器不偏移）、對象合併與清空未存狀態重置全部通過');
+
     assertNoPageErrors();
 
     await browser.close();

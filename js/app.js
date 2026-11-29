@@ -3148,7 +3148,7 @@
                         const isInitialEmptyImport = !hadExistingPhotos && srcIdx === 0;
 
                         if (!workingCaseInitialized) {
-                            ['caseTitle', 'caseDate', 'defaultLocation', 'deptName', 'officerName', 'layoutSelect'].forEach(k => {
+                            ['caseTitle', 'caseSubject', 'caseDate', 'defaultLocation', 'deptName', 'officerName', 'layoutSelect'].forEach(k => {
                                 if (typeof extCase[k] === 'string') workingCaseData[k] = extCase[k];
                             });
                             workingCaseInitialized = true;
@@ -3156,8 +3156,8 @@
                             caseDataChanged = true;
                         } else {
                             const caseFields = hadExistingPhotos
-                                ? ['caseTitle', 'caseDate', 'defaultLocation', 'deptName', 'officerName']
-                                : ['caseTitle', 'caseDate', 'defaultLocation', 'deptName', 'officerName', 'layoutSelect'];
+                                ? ['caseTitle', 'caseSubject', 'caseDate', 'defaultLocation', 'deptName', 'officerName']
+                                : ['caseTitle', 'caseSubject', 'caseDate', 'defaultLocation', 'deptName', 'officerName', 'layoutSelect'];
                             caseFields.forEach(k => {
                                 const curVal = String(workingCaseData[k] || '').trim();
                                 const extVal = String(extCase[k] || '').trim();
@@ -4393,6 +4393,7 @@
                     this.clearAutoDraftDb();
                     this.render();
                     this.recordHistory('清空照片');
+                    this.markProjectSaved('clear');
                 }
             }
 
@@ -4459,11 +4460,13 @@
             // 🎯 PaperSwitch 核心：HTML5 Drag & Drop 拖曳排版系統
             // ============================================================
             // 不依賴瀏覽器原生 draggable：Windows 的部分觸控板／卡片子元素會讓 dragstart 不穩定。
-            beginCardPointerDrag(index, event) {
+            beginCardPointerDrag(index, event, cardElement = null) {
                 if (event.button !== 0 || this.isTypingTarget(event.target) || event.target.closest('button, a, label, input')) return;
                 // 按住 Ctrl、Meta 或 Shift 時為多選／連續選取操作，嚴禁啟動拖曳與覆寫選取狀態
                 if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-                const card = event.currentTarget;
+                const card = cardElement
+                    || event.target?.closest?.('.photo-thumb-card')
+                    || (event.currentTarget?.classList?.contains?.('photo-thumb-card') ? event.currentTarget : null);
                 if (!(card instanceof HTMLElement) || !this.photos[index]) return;
 
                 if (!this.photos[index].selected) {
@@ -4614,6 +4617,10 @@
                     card.style.removeProperty('transform');
                     card.classList.remove('pointer-dragging', 'pointer-drag-lead', 'pointer-drop-before', 'pointer-drop-after');
                 });
+                if (this.thumbGrid) {
+                    this.thumbGrid.style.removeProperty('transform');
+                    this.thumbGrid.classList.remove('pointer-drag-lead');
+                }
                 const badge = document.getElementById('dragGhostBadge');
                 if (badge) {
                     badge.style.left = '-9999px';

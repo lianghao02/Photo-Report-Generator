@@ -1,11 +1,11 @@
-# 📷 現場照片清冊自動套印工具 (Photo Report Generator) v2.6.0
+# 📷 現場照片清冊自動套印工具 (Photo Report Generator) v2.6.1
 
-[![Version](https://img.shields.io/badge/version-v2.6.0-blue.svg)](https://github.com/lianghao02/Photo-Report-Generator)
+[![Version](https://img.shields.io/badge/version-v2.6.1-blue.svg)](https://github.com/lianghao02/Photo-Report-Generator)
 [![Platform](https://img.shields.io/badge/Platform-Pure%20Web%20SPA%20%2F%20Tauri%20Desktop-emerald.svg)](https://lianghao02.github.io/Photo-Report-Generator/)
 [![Security](https://img.shields.io/badge/Security-Zero%20Macro%20Warning-brightgreen.svg)](https://microsoft.com)
 [![License](https://img.shields.io/badge/License-MIT-gray.svg)](LICENSE)
 
-> **版本**：v2.6.0 (可復原工作台．PDF／Word 雙輸出．Tauri v2 桌面版)<br>
+> **版本**：v2.6.1 (可復原工作台．PDF／Word 雙輸出．Tauri v2 桌面版)<br>
 > **線上即用網址**：[https://lianghao02.github.io/Photo-Report-Generator/](https://lianghao02.github.io/Photo-Report-Generator/)<br>
 > **最新釋出版下載**：[GitHub Releases 最新版本](https://github.com/lianghao02/Photo-Report-Generator/releases/latest)<br>
 > **維護者**：LiangHao (梁巡官)
@@ -55,7 +55,7 @@ v2.0/v2.1/v2.2 版本迎來重大架構革新：**徹底淘汰舊有 VBA 巨集�
 - **全向同步位移**：支援 `Ctrl + ← / →`（左右前後移動一格）與 `Ctrl + ↑ / ↓`（上下整列移動），選取多張時整組同步位移，排版直覺。
 
 ### 3. 📄 內建三大經典 Word 版型（100% 精準對齊原公務範本）
-- 🔼 **上下兩張 (A4 直式．經典版型)**：每頁 2 個獨立表格，大圖呈現（限寬 14cm / 限高 9cm），配備案由、日期、時間、編號、地點、製作人與詳細說明（單行限 17 全形／說明限 68 全形與 2 行）。
+- 🔼 **上下兩張 (A4 直式．經典版型)**：每頁 2 個獨立表格，大圖呈現（限寬 14cm / 限高 9cm），配備案由、日期、時間、編號、地點、製作人與詳細說明（地點限 17 全形／說明限 68 全形與 2 行・單行 34 全形）。
 - ⏸️ **左右兩張 (A4 直式雙欄．對比版型)**：每頁 1 個整合表格，頂部全寬案由與蒐證資訊（以該頁第 1 張時間、地點為準），左右並排 2 張照片（限寬 8cm / 限高 18cm）與各自獨立說明。
 - ⏹️ **橫式三張 (A4 橫式三欄．廣角版型)**：每頁 1 個整合表格，橫向並排 3 張照片與詳細說明（頂部蒐證時間、地點以該頁第 1 張為準），適合全景連續畫面。
 
@@ -64,24 +64,24 @@ v2.0/v2.1/v2.2 版本迎來重大架構革新：**徹底淘汰舊有 VBA 巨集�
 - **等比列印壓縮**：前端自動等比縮圖至適合 A4 列印之最適解析度（最大 1600px，JPEG 88% 品質），將清冊檔案控制在輕盈的 3MB~8MB，徹底杜絕 Word 檔案過大膨脹。
 
 ### 5. 📊 雙向相容、現場標註與報表匯出
-- 📄 **匯出 Word 清冊 (`.docx`)**：純前端生成原生標準 OpenXML 文件，各版本 Word / WPS / LibreOffice 通用且無巨集警告。
-- 📕 **匯出 PDF 清冊 (`.pdf`)**：以既有上下兩張、左右兩張、橫式三張版型產生可直接傳閱的 PDF（支援換行斷行與置中對齊），中文文字以本機 Canvas 嵌入，無須安裝 PDF 印表機。
+- 📄 **匯出 Word 清冊 (`.docx`)**：純前端生成原生標準 OpenXML 文件（支援說明手動換行 `<w:br/>`），各版本 Word / WPS / LibreOffice 通用且無巨集警告。
+- 📕 **匯出 PDF 清冊 (`.pdf`)**：以既有上下兩張、左右兩張、橫式三張版型逐頁壓縮寫入控制記憶體，產生可直接傳閱的 PDF（支援換行斷行與置中對齊），中文文字以本機 Canvas 嵌入，無須安裝 PDF 印表機。
 - 🔍 **大圖鑑識檢視與並排特寫**：支援游標縮放、水平翻轉、黃／紅框標記、姓名標籤，以及局部裁切子圖或右側同格並排放大。
-- 🧩 **案件專屬匯出區、`.prp` 精簡存檔與跨機彙整**：支援指定本機「案件匯出區」資料夾，匯出時依 `{日期}_{對象}_{案由}` 自動建立案件子資料夾並同步更新 `.prp`（不指定時維持瀏覽器下載並提醒存檔，向下相容舊版 `.photo-report`），支援「對象／嫌疑人」選填防撞名與多份進度智慧合併／差異明細檢視。
-- 📏 **依版型精準防呆與還原 Word 排版**：上下兩張（68 全形／2 行、地點 17）、左右兩張（72 全形／4 行、地點 17）、橫式三張（54 全形／3 行、地點 15）各自計算實際儲存格寬高限制；Word／PDF 皆採一致黑線表格與換行排版。
+- 🧩 **案件專屬匯出區、`.prp` 精簡存檔與跨機彙整**：支援指定本機「案件匯出區」資料夾，匯出時依 `{日期}_{對象}_{案由}` 自動建立案件子資料夾並同步更新 `.prp`（不指定時維持瀏覽器下載並提醒存檔，向下相容舊版 `.photo-report`），支援「對象／嫌疑人」選填防撞名、多份進度智慧合併／差異明細檢視，以及 Excel 純文字保護前導零與 `Ctrl+Z` 復原。
+- 📏 **依版型精準防呆與還原 Word 排版**：上下兩張（68 全形／2 行、地點 17）、左右兩張（72 全形／4 行、地點 17）、橫式三張（54 全形／3 行、地點 15）各自計算實際儲存格寬高限制；製作單位與製作人採灰階範例提示並自動記憶於本機，留白匯出時不靜默補字。
 
 ### 6. 🛡️ 大量照片安全工作台
 - **Undo／Redo（50 步）**：支援照片刪除、清空、旋轉、排序、流水號與批次欄位套用的復原／重做；歷程只保留照片資料參照，不複製原始影像。
 - **快速定位**：可依編號、檔名、地點、說明搜尋，篩選未填欄位或已選照片，並直接跳至指定照片位置。
 - **可取消處理**：載入、Word、PDF、ZIP 大型處理程序提供取消按鈕；縮圖啟用延遲解碼，降低一次顯示數百張照片的負擔。
-- **版本一致性**：桌面建置前會驗證 `version.txt` 與 Tauri 設定相同；介面可主動檢查 GitHub Releases。
+- **版本一致性**：建置與檢查前會驗證 `version.txt`、`package.json`、`tauri.conf.json` 與 `Cargo.toml` 版本一致；介面可主動檢查 GitHub Releases。
 
 ---
 
 ## 🚀 快速上手步驟
 
 ### 畫面配置
-- **左欄「案件資料」**：案由、採證日期、採證地點、製作單位、製作人。整本清冊共用；照片沒有另外填日期或地點時，就用這裡的資料。
+- **左欄「案件資料」**：案由、對象／嫌疑人（選填）、採證日期、採證地點、製作單位、製作人（後兩欄採灰階範例提示並自動記憶於本機）。整本清冊共用；照片沒有另外填日期或地點時，就用這裡的資料。
 - **中間「照片」**：上方一排常用工具（加入照片、全選、旋轉、往前／往後、移除、復原）。少用的功能在右邊的「更多」。
 - **右欄「編輯照片」**：修改選取照片的日期、時間、地點與說明；選多張時可一次套用。
 - **底部匯出列**：選版型，按「匯出 Word」或「匯出 PDF」。
@@ -111,9 +111,9 @@ v2.0/v2.1/v2.2 版本迎來重大架構革新：**徹底淘汰舊有 VBA 巨集�
 ├── CHANGELOG.md             # 版本更新歷程紀錄
 ├── README.md                # 專案說明文件
 ├── version.txt              # 核心版本標記檔 (提供建置檢核與非同步檢查更新)
-├── index.html               # 應用程式入口 (v2.6.0 純前端 SPA 工作台)
+├── index.html               # 應用程式入口 (v2.6.1 純前端 SPA 工作台)
 ├── css/app.css              # 應用程式樣式表
-├── js/                      # 模組化前端邏輯 (app.js, photo-model.js, project-format.js, project-merge.js, validation.js, exporters/, ui/)
+├── js/                      # 模組化前端邏輯 (app.js, config.js, photo-model.js, project-format.js, project-merge.js, validation.js, audit.js, selection.js, history.js, storage/, exporters/, ui/)
 ├── vendor/                  # 100% 離線第三方函式庫 (Tailwind CSS, FontAwesome, docx.js, jsPDF, JSZip 等)
 ├── tests/fixtures/          # 現行合成照片與測試案例；Golden Baseline 另存 tests/baseline
 ├── src-tauri/               # Tauri v2 輕量桌面應用程式設定與 Rust 核心
@@ -139,7 +139,7 @@ v2.0/v2.1/v2.2 版本迎來重大架構革新：**徹底淘汰舊有 VBA 巨集�
    - 缺點：打包後體積龐大（通常達 40MB~80MB）、在無 Python 環境或內網封閉電腦常遇相依性地獄。
 3. **現行正式版（純前端 Web SPA + Tauri v2 桌面應用程式）**：
    - **首選 Web**：直接採用純前端技術（HTML5 + Canvas + `docx.js` 記憶體即時組裝 OpenXML），瀏覽器開箱即用、零環境安裝負擔。
-   - **首選桌面**：以 **Tauri v2** 直接複用 Windows 內建 Edge WebView2 核心，打造出僅 **1.15 MB** 的安裝包與 **3.08 MB** 的免安裝單檔桌面程式，完美兼顧原生桌面手感與極致分發效率。
+   - **首選桌面**：以 **Tauri v2** 直接複用 Windows 內建 Edge WebView2 核心，打造出約 **2.6 MB** 的安裝包與約 **2.8 MB** 的免安裝綠色版 ZIP，兼顧原生桌面手感與極致分發效率。
 
 ## 工作進度與彙整
 
@@ -160,6 +160,7 @@ v2.0/v2.1/v2.2 版本迎來重大架構革新：**徹底淘汰舊有 VBA 巨集�
 | 輸出限制 | 報告用影像會依既有設定縮放與 JPEG 壓縮。 | 報告成品不等於原始影像的位元組副本；原始照片另行保存。 |
 | 資源限制 | 大量高解析度影像占用瀏覽器記憶體。 | 分批加入與匯出，確認每批張數和順序，避免只依賴畫面載入成功。 |
 | 環境限制 | Tauri 桌面版依賴 Windows WebView2。 | 依版本選擇指引準備桌面環境，或使用 Web 版本；首次部署另做啟動驗證。 |
+| 瀏覽器政策限制 | 部分公務機 Chrome 啟用群組原則（`DefaultCookiesSetting = 4`）會封鎖檔案系統資料夾寫入授權。 | 改用 Microsoft Edge，或留空「案件匯出區」改走瀏覽器預設下載資料夾。 |
 
 歷史修正包括日期／時間輸入事件、單擊與雙擊互動、複選拖曳，以及 Word 匯出的 LineRuleType 參照問題，詳見 [CHANGELOG.md](CHANGELOG.md)。瀏覽器自動化與匯出格式驗證只能涵蓋既定案例，正式報告仍需抽查內容與分頁。
 

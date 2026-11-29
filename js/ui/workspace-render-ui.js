@@ -151,7 +151,7 @@
                 const card = event.target.closest('.photo-thumb-card[data-card-index]');
                 if (card) {
                     const idx = Number(card.dataset.cardIndex);
-                    if (Number.isInteger(idx)) app.beginCardPointerDrag(idx, event);
+                    if (Number.isInteger(idx)) app.beginCardPointerDrag(idx, event, card);
                 }
             });
         }
